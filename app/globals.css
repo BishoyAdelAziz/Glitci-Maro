@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+/* 🔑 Force class-based dark mode */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme */
+:root {
+  --color-background: #f2f0f0;
+  --color-foreground: #171717;
+  --color-primary: #2563eb;
+  --color-light-gray: #979797;
+  --datepicker-day-names: #000000;
+  --color-input-cream: #eeeeee;
+}
+
+/* Dark theme */
+.dark {
+  --color-background: #0a0a0a;
+  --color-foreground: #f6f6f6;
+  --color-primary: #3b82f6;
+  --color-light-gray: #979797;
+  --datepicker-day-names: #ffffff;
+  --color-input-cream: #eeeeee;
+}
+
+/* Apply variables */
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+
+  transition:
+    background-color 500ms ease,
+    color 300ms ease;
+}
+@theme inline {
+  --font-poppins: var(--font-poppins);
+}
+@theme {
+  --font-size-sm: clamp(0.75rem, 0.7rem + 0.35vw, 0.875rem);
+  --font-size-base: clamp(0.875rem, 0.85rem + 0.5vw, 1.125rem);
+  --font-size-lg: clamp(1rem, 0.95rem + 0.6vw, 1.25rem);
+  --font-size-xl: clamp(1.125rem, 1.05rem + 0.75vw, 1.5rem);
+  --font-size-2xl: clamp(1.25rem, 1.1rem + 1vw, 1.875rem);
+  --font-size-3xl: clamp(1.5rem, 1.3rem + 1.5vw, 2.25rem);
+  --font-size-4xl: clamp(1.875rem, 1.6rem + 2vw, 3rem);
+}
+@layer utilities {
+  .white-dark {
+    @apply bg-white;
+  }
+
+  .dark .white-dark {
+    @apply bg-gray-900;
+  }
+}
+.dark .react-datepicker {
+  background-color: #1f2937;
+  border-color: #374151;
+}
+
+.dark .react-datepicker__day {
+  color: white;
+}
+
+.dark .react-datepicker__day--selected {
+  background-color: #2563eb;
+}
+.react-datepicker-wrapper {
+  width: 100% !important;
+}
+
+.react-datepicker__input-container {
+  width: 100% !important;
+}
+
+.react-datepicker__input-container input {
+  width: 100% !important;
+}
+.react-datepicker__input-container {
+  width: 100% !important;
+}
+.react-datepicker {
+  width: 100% !important;
+}
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari, Opera */
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge, and Firefox */
+  .scrollbar-hidden {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
+@layer base {
+  html {
+    /* Default font size for mobile (e.g., 14px instead of 16px) */
+    font-size: 16px;
+
+    /* Increase for medium screens (768px and up) */
+    @media (min-width: 768px) {
+      font-size: 14px; /* Reset to standard 16px */
+    }
+
+    /* Increase for large screens (1024px and up) */
+    @media (min-width: 1024px) {
+      font-size: 15px; /* Scales to 18px */
+    }
+  }
+}
+/* --- React DatePicker Custom Styling --- */
+/* Custom Scrollbar - All Browsers */
+
+/* Chrome, Safari, Edge */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 dark:bg-gray-600;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400 dark:bg-gray-500;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent; /* light mode */
+}
+
+.dark * {
+  scrollbar-color: #4b5563 transparent; /* dark mode */
+}
+/* 1. Container & Wrapper */
+.react-datepicker {
+  @apply border-none shadow-2xl font-poppins rounded-2xl overflow-hidden;
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+
+.dark .react-datepicker {
+  background-color: #111827; /* Tailwind gray-900 */
+  color: #f3f4f6;
+  border: 1px solid #374151;
+}
+
+/* 2. Header (Month/Year area) */
+.react-datepicker__header {
+  @apply border-none pt-4;
+  background-color: #ffffff;
+}
+
+.dark .react-datepicker__header {
+  background-color: #111827;
+}
+
+.react-datepicker__current-month {
+  @apply text-sm font-semibold mb-2 capitalize text-black dark:text-white;
+}
+
+.dark .react-datepicker__current-month {
+  color: #ffffff;
+}
+
+/* 3. Day Names (Mon, Tue, etc.) */
+.react-datepicker__day-name {
+  @apply text-gray-400 font-medium;
+  width: 2.5rem;
+}
+
+/* 4. Individual Days */
+.react-datepicker__day {
+  @apply transition-all duration-200 rounded-lg flex items-center justify-center;
+
+  color: inherit;
+}
+
+.react-datepicker__day:hover {
+  @apply bg-gray-100 dark:bg-gray-800 rounded-lg;
+}
+
+/* 5. Selected Range & Days (The "Maroon" Branding) */
+.react-datepicker__day--selected,
+.react-datepicker__day--in-range,
+.react-datepicker__day--in-selecting-range {
+  background-color: #d83333 !important; /* Maroon */
+  color: white !important;
+}
+
+/* Soft maroon background for the middle of the range */
+.react-datepicker__day--in-range:not(.react-datepicker__day--range-start):not(
+    .react-datepicker__day--range-end
+  ) {
+  background-color: rgba(216, 51, 51, 0.15) !important;
+  color: #d83333 !important;
+}
+
+.dark
+  .react-datepicker__day--in-range:not(.react-datepicker__day--range-start):not(
+    .react-datepicker__day--range-end
+  ) {
+  background-color: rgba(216, 51, 51, 0.3) !important;
+  color: #ff8a8a !important;
+}
+
+/* 6. Navigation Arrows */
+.react-datepicker__navigation {
+  top: 15px;
+}
+
+.react-datepicker__navigation-icon::before {
+  border-color: #9ca3af; /* Gray-400 */
+  border-width: 2px;
+}
+
+.react-datepicker__navigation:hover *::before {
+  border-color: #d83333;
+}
+
+/* 7. Today Highlight */
+.react-datepicker__day--today {
+  @apply font-bold underline;
+}
+
+/* 8. Poppers & Triangle Arrow */
+.react-datepicker__triangle {
+  display: none; /* Cleaner look without the triangle */
+}
+.react-datepicker__day-name {
+  color: var(--datepicker-day-names) !important;
+  @apply font-medium;
+  width: 2.5rem;
+  opacity: 0.8; /* Optional: makes it look a bit more modern */
+}
+.react-datepicker__close-icon:after {
+  background-color: #d83333 !important;
+}
